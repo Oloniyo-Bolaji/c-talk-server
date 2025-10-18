@@ -12,7 +12,7 @@ const io = new Server(httpServer, {
   cors: {
     origin: [
       "http://localhost:3000",
-      // "https://your-app.vercel.app"
+      "https://c-talk.vercel.app"
     ],
     methods: ["GET", "POST"],
     credentials: true,
