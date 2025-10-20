@@ -10,10 +10,7 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
   cors: {
-    origin: [
-      "http://localhost:3000",
-      "https://c-talk.vercel.app"
-    ],
+    origin: ["http://localhost:3000", "https://c-talk.vercel.app"],
     methods: ["GET", "POST"],
     credentials: true,
   },
@@ -90,8 +87,7 @@ io.on("connection", (socket) => {
     // 1. Emit for message display in current chat
     socket.to(msgPayload.roomId).emit("receive_message", msgPayload);
 
-    // 2. Emit for unread counts and last message updates
-    socket.to(msgPayload.roomId).emit("new_message", msgPayload);
+    socket.broadcast.to(msgPayload.roomId).emit("new_message", msgPayload);
   });
 
   // If the creator makes a new room, join automatically
